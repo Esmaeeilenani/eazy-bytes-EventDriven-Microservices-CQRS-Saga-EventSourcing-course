@@ -20,14 +20,12 @@ public class CustomerServiceImpl implements ICustomerService {
     private CustomerRepository customerRepository;
 
     @Override
-    public void createCustomer(CustomerDto customerDto) {
-        customerDto.setActiveSw(CustomerConstants.ACTIVE_SW);
-        Customer customer = CustomerMapper.mapToCustomer(customerDto, new Customer());
-        Optional<Customer> optionalCustomer = customerRepository.findByMobileNumberAndActiveSw(
-                customerDto.getMobileNumber(), true);
-        if (optionalCustomer.isPresent()) {
+    public void createCustomer(Customer customer) {
+
+        String mobileNumber = customer.getMobileNumber();
+        if (isMobileNumberActive(mobileNumber)) {
             throw new CustomerAlreadyExistsException("Customer already registered with given mobileNumber "
-                    + customerDto.getMobileNumber());
+                    + mobileNumber);
         }
         Customer savedCustomer = customerRepository.save(customer);
     }
@@ -58,6 +56,11 @@ public class CustomerServiceImpl implements ICustomerService {
         customer.setActiveSw(CustomerConstants.IN_ACTIVE_SW);
         customerRepository.save(customer);
         return true;
+    }
+
+    @Override
+    public boolean isMobileNumberActive(String mobileNumber) {
+        return customerRepository.findByMobileNumberAndActiveSw(mobileNumber, true).isPresent();
     }
 
 }

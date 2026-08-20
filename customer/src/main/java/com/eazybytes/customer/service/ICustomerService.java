@@ -1,13 +1,14 @@
 package com.eazybytes.customer.service;
 
 import com.eazybytes.customer.dto.CustomerDto;
+import com.eazybytes.customer.entity.Customer;
 
 public interface ICustomerService {
 
     /**
-     * @param customerDto - CustomerDto Object
+     * @param customer - Customer Object
      */
-    void createCustomer(CustomerDto customerDto);
+    void createCustomer(Customer customer);
 
     /**
      * @param mobileNumber - Input Mobile Number
@@ -26,4 +27,6 @@ public interface ICustomerService {
      * @return boolean indicating if the delete of Customer details is successful or not
      */
     boolean deleteCustomer(String customerId);
+
+    boolean isMobileNumberActive(String mobileNumber);
 }

@@ -1,0 +1,4 @@
+docker run -d --name axonserver -p 8024:8024 -p 8124:8124 -v ./axonserver/data:/axonserver/data -v ./axonserver/events:/axonserver/events -v ./axonserver/config:/axonserver/config  axoniq/axonserver
+
+
+should be used within the root application folder

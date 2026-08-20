@@ -1,0 +1,3 @@
+ @EventHandler VS @EventSourcingHandler
+  the @EventHandler listing to the event and get processed by the query side to save in the query database
+  the @EventSourcingHandler listing to the event and save it in the event log
